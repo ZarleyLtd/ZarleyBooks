@@ -16,6 +16,9 @@
     { id: 'notes', href: 'notes.html', label: 'Notes' },
   ];
 
+  var HELP_BTN = '<button type="button" class="btn small" data-help-toggle aria-pressed="false" ' +
+    'aria-label="Help: tap, then tap a control" title="Help">?</button>';
+
   var metaPromise = null;
   function meta() {
     if (metaPromise) return metaPromise;
@@ -63,26 +66,27 @@
     var tabbar = document.querySelector('.tabbar');
 
     header.innerHTML =
-      '<a class="brand" href="index.html">Zarley<span>Books</span></a>' +
+      '<a class="brand" href="index.html" data-help="chrome.brand">Zarley<span>Books</span></a>' +
       '<span class="spacer"></span>' +
-      (opts.yearPicker ? '<select class="yearpick" aria-label="Year"></select>' : '') +
-      '<button type="button" class="btn small" data-act="signout">Sign out</button>';
+      (opts.yearPicker ? '<select class="yearpick" aria-label="Year" data-help="chrome.year"></select>' : '') +
+      HELP_BTN +
+      '<button type="button" class="btn small" data-act="signout" data-help="chrome.signout">Sign out</button>';
     header.querySelector('[data-act=signout]').addEventListener('click', function () {
       sessionStorage.clear();
       global.ZbApi.signOut();
     });
 
     side.innerHTML = PAGES.map(function (p) {
-      return '<a href="' + p.href + '"' + (p.id === pageId ? ' class="active"' : '') + '>' + Zb.esc(p.label) + '</a>';
+      return '<a href="' + p.href + '" data-help="chrome.nav.' + p.id + '"' + (p.id === pageId ? ' class="active"' : '') + '>' + Zb.esc(p.label) + '</a>';
     }).join('');
 
     var moreActive = PAGES.some(function (p) { return !p.tab && p.id === pageId; });
     tabbar.innerHTML = PAGES.filter(function (p) { return p.tab; }).map(function (p) {
-      return '<a href="' + p.href + '"' + (p.id === pageId ? ' class="active"' : '') + '><span class="ico">' + p.ico + '</span>' + p.label + '</a>';
-    }).join('') + '<a href="#" data-act="more"' + (moreActive ? ' class="active"' : '') + '><span class="ico">⋯</span>More</a>';
+      return '<a href="' + p.href + '" data-help="chrome.nav.' + p.id + '"' + (p.id === pageId ? ' class="active"' : '') + '><span class="ico">' + p.ico + '</span>' + p.label + '</a>';
+    }).join('') + '<a href="#" data-act="more" data-help="chrome.more"' + (moreActive ? ' class="active"' : '') + '><span class="ico">⋯</span>More</a>';
 
     var menu = Zb.el('<div class="more-menu hidden">' + PAGES.filter(function (p) { return !p.tab; }).map(function (p) {
-      return '<a href="' + p.href + '"' + (p.id === pageId ? ' class="active"' : '') + '>' + Zb.esc(p.label) + '</a>';
+      return '<a href="' + p.href + '" data-help="chrome.nav.' + p.id + '"' + (p.id === pageId ? ' class="active"' : '') + '>' + Zb.esc(p.label) + '</a>';
     }).join('') + '</div>');
     body.appendChild(menu);
     tabbar.querySelector('[data-act=more]').addEventListener('click', function (e) {

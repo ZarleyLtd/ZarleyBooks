@@ -39,6 +39,14 @@
     return '<td class="' + cls + '">' + money(v, opts) + '</td>';
   }
 
+  // Contextual-help key for a report line (P&L or balance sheet), from the help catalog's
+  // `lines` map, falling back to the generic line topic.
+  function lineHelp(statement, line) {
+    var cat = global.ZarleyBooksHelpCatalog;
+    var key = cat && cat.lines && cat.lines[statement] && cat.lines[statement][line];
+    return key || 'reports.' + statement + 'Line';
+  }
+
   function el(html) {
     var t = document.createElement('template');
     t.innerHTML = html.trim();
@@ -72,7 +80,7 @@
   }
 
   global.Zb = Object.assign(global.Zb || {}, {
-    money: money, compact: compact, date: date, esc: esc, numCell: numCell, el: el,
+    money: money, compact: compact, date: date, esc: esc, numCell: numCell, el: el, lineHelp: lineHelp,
     qs: qs, setQs: setQs, sum: sum, groupBy: groupBy,
   });
 })(window);

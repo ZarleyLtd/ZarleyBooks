@@ -9,13 +9,13 @@ window.ZbPages.notes = function () {
       var groups = Zb.groupBy(notes, function (n) { return n.topic; });
       var html = Object.keys(TOPICS).filter(function (t) { return groups[t]; }).map(function (t) {
         return '<h2>' + TOPICS[t] + '</h2>' + groups[t].map(function (n) {
-          return '<div class="card"><b>' + Zb.esc(n.title) + '</b>' +
+          return '<div class="card" data-help="notes.card"><b>' + Zb.esc(n.title) + '</b>' +
             (n.fiscal_year || n.date ? ' <span class="muted small">' + (n.date ? Zb.date(n.date) : n.fiscal_year) + '</span>' : '') +
-            (n.source === 'manual' ? ' <button type="button" class="btn small" data-edit="' + n.id + '">Edit</button>' : '') +
+            (n.source === 'manual' ? ' <button type="button" class="btn small" data-help="notes.edit" data-edit="' + n.id + '">Edit</button>' : '') +
             '<p style="margin:.4rem 0 0;white-space:pre-wrap">' + Zb.esc(n.body || '') + '</p></div>';
         }).join('');
       }).join('');
-      main.innerHTML = '<h1>Notes</h1><div class="filters"><button type="button" class="btn primary" data-act="add">+ Add note</button></div>' +
+      main.innerHTML = '<h1>Notes</h1><div class="filters"><button type="button" class="btn primary" data-act="add" data-help="notes.add">+ Add note</button></div>' +
         (html || '<p class="muted">No notes yet.</p>');
       main.querySelector('[data-act=add]').addEventListener('click', function () { edit(null); });
       main.querySelectorAll('[data-edit]').forEach(function (b) {
@@ -30,9 +30,9 @@ window.ZbPages.notes = function () {
     n = n || { topic: 'general' };
     var sh = window.ZbSheet.open(n.id ? 'Edit note' : 'Add note',
       '<form class="form-grid"><label>Title<input type="text" name="title" required></label>' +
-      '<div class="row2"><label>Topic<select name="topic">' + Object.keys(TOPICS).map(function (t) {
+      '<div class="row2"><label data-help="notes.topic">Topic<select name="topic">' + Object.keys(TOPICS).map(function (t) {
         return '<option value="' + t + '"' + (t === n.topic ? ' selected' : '') + '>' + TOPICS[t] + '</option>';
-      }).join('') + '</select></label><label>Date (optional)<input type="date" name="date"></label></div>' +
+      }).join('') + '</select></label><label data-help="notes.date">Date (optional)<input type="date" name="date"></label></div>' +
       '<label>Note<textarea name="body" rows="6"></textarea></label>' +
       '<div><button type="submit" class="btn primary">Save</button>' + (n.id ? ' <button type="button" class="btn danger" data-act="del">Delete</button>' : '') + '</div></form>');
     var f = sh.body.querySelector('form');

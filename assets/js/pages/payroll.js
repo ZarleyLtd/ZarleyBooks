@@ -37,15 +37,21 @@ window.ZbPages.payroll = function () {
     }).join('');
 
     main.innerHTML = '<h1>Salary &amp; payroll</h1>' +
-      '<div class="tiles"><div class="tile"><div class="label">Total remuneration ' + ys[0] + '–' + ys[ys.length - 1] + '</div><div class="value">' + Zb.money(gtot, { whole: true }) + '</div></div>' +
+      '<div class="tiles"><div class="tile" data-help="payroll.tileTotal"><div class="label">Total remuneration ' + ys[0] + '–' + ys[ys.length - 1] + '</div><div class="value">' + Zb.money(gtot, { whole: true }) + '</div></div>' +
 
-      '<div class="tile"><div class="label">PAYE/PRSI/USC paid</div><div class="value">' + Zb.money(grand.revenue, { whole: true }) + '</div></div></div>' +
-      '<div class="card"><h2 style="margin-top:0">Directors\' remuneration by year</h2>' +
+      '<div class="tile" data-help="payroll.tileRevenue"><div class="label">PAYE/PRSI/USC paid</div><div class="value">' + Zb.money(grand.revenue, { whole: true }) + '</div></div></div>' +
+      '<div class="card" data-help="payroll.yearTable"><h2 style="margin-top:0">Directors\' remuneration by year</h2>' +
       '<p class="muted small">As in your P&amp;L working: net salary + PAYE paid to Revenue + bonus, with a year-end adjustment to the filed figure. ' +
       'Before 2012 net salary is an annual total. Gross/PAYE/USC/PRSI come from payroll records where they survive.</p>' +
-      '<div class="table-wrap"><table class="data"><thead><tr><th>Year</th><th class="num">Net salary</th><th class="num">Paid to Revenue</th><th class="num">Bonus</th><th class="num">Year-end adj.</th><th class="num">Remuneration</th><th class="num">Gross (payroll)</th><th class="num">PAYE</th><th class="num">USC</th><th class="num">PRSI</th></tr></thead><tbody>' +
+      '<div class="table-wrap"><table class="data"><thead><tr><th>Year</th><th class="num" data-help="payroll.net">Net salary</th><th class="num" data-help="payroll.revenue">Paid to Revenue</th>' +
+      '<th class="num" data-help="payroll.bonus">Bonus</th><th class="num" data-help="payroll.adj">Year-end adj.</th><th class="num" data-help="payroll.total">Remuneration</th>' +
+      '<th class="num" data-help="payroll.records">Gross (payroll)</th><th class="num" data-help="payroll.records">PAYE</th><th class="num" data-help="payroll.records">USC</th>' +
+      '<th class="num" data-help="payroll.records">PRSI</th></tr></thead><tbody>' +
       rows + '<tr class="total"><td>Total</td>' + Zb.numCell(grand.net) + Zb.numCell(grand.revenue) + Zb.numCell(grand.bonus) + Zb.numCell(grand.adj) + Zb.numCell(gtot) + '<td colspan="4"></td></tr></tbody></table></div></div>' +
-      '<div class="card"><h2 style="margin-top:0">Payroll records</h2><div class="table-wrap"><table class="data"><thead><tr><th>Period</th><th class="num">Gross</th><th class="num">PAYE</th><th class="num">USC</th><th class="num">PRSI (ee)</th><th class="num">PRSI (er)</th><th class="num">Net</th><th>Source</th></tr></thead><tbody>' +
+      '<div class="card" data-help="payroll.periods"><h2 style="margin-top:0">Payroll records</h2><div class="table-wrap"><table class="data"><thead><tr><th>Period</th>' +
+      '<th class="num" data-help="payroll.records">Gross</th><th class="num" data-help="payroll.records">PAYE</th><th class="num" data-help="payroll.records">USC</th>' +
+      '<th class="num" data-help="payroll.prsi">PRSI (ee)</th><th class="num" data-help="payroll.prsi">PRSI (er)</th><th class="num" data-help="payroll.netPay">Net</th>' +
+      '<th data-help="payroll.source">Source</th></tr></thead><tbody>' +
       periods + '</tbody></table></div></div>';
     main.querySelectorAll('tr[data-y]').forEach(function (tr) {
       tr.addEventListener('click', function () {

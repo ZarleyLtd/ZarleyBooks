@@ -22,12 +22,12 @@ window.ZbPages.pension = function () {
         '</td><td class="wrap small">' + Zb.esc(p.memo || p.description) + '</td>' + Zb.numCell(p.amount) + '</tr>';
     }).join('');
     main.innerHTML = '<h1>Pension</h1>' +
-      '<div class="tiles"><div class="tile"><div class="label">Total contributions paid</div><div class="value">' + Zb.money(total, { whole: true }) + '</div></div>' +
-      '<div class="tile"><div class="label">Payments recorded</div><div class="value">' + pays.length + '</div></div></div>' +
-      '<div class="card"><h2 style="margin-top:0">By year</h2><p class="muted small">"Paid" is cash paid to the pension provider. "P&amp;L charge" is the pension cost in the filed accounts, which also moves the pension reserve. ' +
+      '<div class="tiles"><div class="tile" data-help="pension.tileTotal"><div class="label">Total contributions paid</div><div class="value">' + Zb.money(total, { whole: true }) + '</div></div>' +
+      '<div class="tile" data-help="pension.tileCount"><div class="label">Payments recorded</div><div class="value">' + pays.length + '</div></div></div>' +
+      '<div class="card" data-help="pension.byYear"><h2 style="margin-top:0">By year</h2><p class="muted small">"Paid" is cash paid to the pension provider. "P&amp;L charge" is the pension cost in the filed accounts, which also moves the pension reserve. ' +
       'The bank ledger has gaps in 2013–2015, so payments for those years may be incomplete; see <a href="notes.html">Notes</a> for the totals recorded elsewhere.</p>' +
-      '<div class="table-wrap"><table class="data"><thead><tr><th>Year</th><th class="num">Paid</th><th class="num">Cumulative</th><th class="num">P&amp;L charge</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
-      '<div class="card"><h2 style="margin-top:0">Payments</h2><div class="table-wrap"><table class="data"><thead><tr><th>Date</th><th>Provider</th><th>Details</th><th class="num">Amount</th></tr></thead><tbody>' + list + '</tbody></table></div></div>';
+      '<div class="table-wrap"><table class="data"><thead><tr><th>Year</th><th class="num" data-help="pension.paid">Paid</th><th class="num" data-help="pension.cumulative">Cumulative</th><th class="num" data-help="pension.charge">P&amp;L charge</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
+      '<div class="card" data-help="pension.payments"><h2 style="margin-top:0">Payments</h2><div class="table-wrap"><table class="data"><thead><tr><th>Date</th><th>Provider</th><th>Details</th><th class="num">Amount</th></tr></thead><tbody>' + list + '</tbody></table></div></div>';
     main.querySelectorAll('tr[data-j]').forEach(function (tr) {
       tr.addEventListener('click', function () { window.ZbJournal.show(Number(tr.getAttribute('data-j'))); });
     });

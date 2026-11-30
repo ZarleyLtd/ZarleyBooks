@@ -37,17 +37,17 @@
       }).join(', ');
       var html =
         '<dl class="kv">' +
-        '<dt>Date</dt><dd>' + Zb.date(j.date) + ' <span class="muted">(accounts year ' + j.fiscal_year + ')</span></dd>' +
-        '<dt>Type</dt><dd>' + Zb.esc(j.kind.replace(/_/g, ' ')) + '</dd>' +
-        (j.source_ref ? '<dt>Source</dt><dd class="small">' + Zb.esc(j.source_ref) + '</dd>' : '') +
-        (j.doc_path ? '<dt>Document</dt><dd>' + docLink(j.doc_path) + '</dd>' : '') +
-        (inv ? '<dt>Invoices</dt><dd>' + inv + '</dd>' : '') +
+        '<dt data-help="journal.date">Date</dt><dd data-help="journal.date">' + Zb.date(j.date) + ' <span class="muted">(accounts year ' + j.fiscal_year + ')</span></dd>' +
+        '<dt data-help="ledger.kind">Type</dt><dd data-help="ledger.kind">' + Zb.esc(j.kind.replace(/_/g, ' ')) + '</dd>' +
+        (j.source_ref ? '<dt data-help="journal.source">Source</dt><dd class="small" data-help="journal.source">' + Zb.esc(j.source_ref) + '</dd>' : '') +
+        (j.doc_path ? '<dt data-help="journal.document">Document</dt><dd data-help="journal.document">' + docLink(j.doc_path) + '</dd>' : '') +
+        (inv ? '<dt data-help="journal.invoices">Invoices</dt><dd data-help="journal.invoices">' + inv + '</dd>' : '') +
         '</dl>' +
-        '<div class="table-wrap" style="margin-top:.75rem"><table class="data"><thead><tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead><tbody>' +
+        '<div class="table-wrap" data-help="journal.lines" style="margin-top:.75rem"><table class="data"><thead><tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead><tbody>' +
         lines + '<tr class="total"><td>Total</td>' + Zb.numCell(dr) + Zb.numCell(dr) + '</tr></tbody></table></div>' +
-        '<div class="form-grid" style="margin-top:1rem"><label>Notes<textarea rows="3" data-f="notes"></textarea></label>' +
-        '<div><button type="button" class="btn primary" data-act="save">Save notes</button> ' +
-        (j.source === 'manual' ? '<button type="button" class="btn danger" data-act="delete">Delete entry</button>' : '') +
+        '<div class="form-grid" style="margin-top:1rem"><label data-help="journal.notes">Notes<textarea rows="3" data-f="notes"></textarea></label>' +
+        '<div><button type="button" class="btn primary" data-act="save" data-help="journal.notes">Save notes</button> ' +
+        (j.source === 'manual' ? '<button type="button" class="btn danger" data-act="delete" data-help="journal.delete">Delete entry</button>' : '') +
         '</div></div>';
       var sh = global.ZbSheet.open(j.description, html);
       var ta = sh.body.querySelector('[data-f=notes]');

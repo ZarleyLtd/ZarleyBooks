@@ -1,7 +1,7 @@
 // Service worker: precaches the app shell and serves same-origin GETs network-first.
 // It never touches other origins, so API responses (company data) are never cached.
 // Bump CACHE whenever the shell list or page assets change.
-var CACHE = 'zarleybooks-v1';
+var CACHE = 'zarleybooks-v2';
 var SHELL = [
   'documents.html',
   'expenses.html',
@@ -18,10 +18,12 @@ var SHELL = [
   'manifest.json',
   'assets/css/brief-message.css',
   'assets/css/confirm-dialog.css',
+  'assets/css/contextual-help.css',
   'assets/css/jp-logo.css',
   'assets/css/style.css',
   'assets/css/working-indicator.css',
   'assets/js/components/bar-chart.js',
+  'assets/js/components/contextual-help.js',
   'assets/js/components/journal-sheet.js',
   'assets/js/components/jp-logo.js',
   'assets/js/components/sheet.js',
@@ -44,6 +46,7 @@ var SHELL = [
   'assets/js/utils/brief-message.js',
   'assets/js/utils/confirm-dialog.js',
   'assets/js/utils/format.js',
+  'assets/js/utils/help-catalog.js',
   'assets/js/utils/working-indicator.js',
   'assets/icons/icon.svg',
   'assets/icons/icon-192.png',

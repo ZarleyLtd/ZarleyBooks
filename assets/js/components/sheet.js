@@ -5,7 +5,9 @@
   function open(title, html) {
     var back = Zb.el(
       '<div class="sheet-backdrop" role="dialog" aria-modal="true">' +
-        '<div class="sheet"><header><h2></h2><button type="button" class="btn small" data-act="close" aria-label="Close">✕</button></header>' +
+        '<div class="sheet" data-help="sheet.dialog"><header><h2></h2>' +
+        '<button type="button" class="btn small" data-help-toggle aria-pressed="false" aria-label="Help: tap, then tap a control" title="Help">?</button>' +
+        '<button type="button" class="btn small" data-act="close" aria-label="Close">✕</button></header>' +
         '<div class="sheet-body"></div></div></div>'
     );
     back.querySelector('h2').textContent = title;

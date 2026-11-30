@@ -35,12 +35,14 @@ window.ZbPages.tax = function () {
 
     main.innerHTML = '<h1>Tax</h1>' +
       '<p class="muted">VAT charged comes from the invoices; payments come from the bank ledger (2012 onwards). Before 2012 there is no line-by-line bank record, so tax paid in those years appears only through the year-end balances.</p>' +
-      '<div class="card"><h2 style="margin-top:0">By year</h2><div class="table-wrap"><table class="data"><thead><tr><th>Year</th><th class="num">VAT charged</th><th class="num">VAT paid</th><th class="num">PAYE/PRSI/USC paid</th><th class="num">Other Revenue (net)</th><th class="num">CT charge</th><th class="num">CT paid</th></tr></thead><tbody>' +
+      '<div class="card" data-help="tax.byYear"><h2 style="margin-top:0">By year</h2><div class="table-wrap"><table class="data"><thead><tr><th>Year</th>' +
+      '<th class="num" data-help="tax.vatCharged">VAT charged</th><th class="num" data-help="tax.vatPaid">VAT paid</th><th class="num" data-help="tax.paye">PAYE/PRSI/USC paid</th>' +
+      '<th class="num" data-help="tax.other">Other Revenue (net)</th><th class="num" data-help="tax.ctCharge">CT charge</th><th class="num" data-help="tax.ctPaid">CT paid</th></tr></thead><tbody>' +
       rows + '<tr class="total"><td>Total</td>' + Zb.numCell(tot.vatRaised) + Zb.numCell(tot.vatPaid) + Zb.numCell(tot.paye) + Zb.numCell(tot.other) + Zb.numCell(tot.ct) + Zb.numCell(tot.ctPaid) + '</tr></tbody></table></div></div>' +
-      '<div class="card"><h2 style="margin-top:0">Payments to Revenue</h2><p class="muted small">' + t.payments.length + ' payments · ' + Zb.money(Zb.sum(t.payments, function (p) { return p.amount; })) + '</p>' +
-      '<div class="table-wrap"><table class="data"><thead><tr><th>Date</th><th>Tax</th><th>Details</th><th class="num">Amount</th></tr></thead><tbody>' + pays + '</tbody></table></div></div>' +
-      (rets ? '<div class="card"><h2 style="margin-top:0">Returns</h2><div class="table-wrap"><table class="data"><thead><tr><th>Year</th><th>Return</th><th class="num">Liability</th><th class="num">Paid</th><th>Notes</th></tr></thead><tbody>' + rets + '</tbody></table></div></div>' : '') +
-      '<p class="small"><a href="documents.html?type=ct1">CT1 returns</a> · <a href="documents.html?type=vat">VAT documents</a> · <a href="documents.html?type=p35">P35s</a> · <a href="documents.html?type=p30">P30s</a></p>';
+      '<div class="card" data-help="tax.payments"><h2 style="margin-top:0">Payments to Revenue</h2><p class="muted small">' + t.payments.length + ' payments · ' + Zb.money(Zb.sum(t.payments, function (p) { return p.amount; })) + '</p>' +
+      '<div class="table-wrap"><table class="data"><thead><tr><th>Date</th><th data-help="tax.kind">Tax</th><th>Details</th><th class="num">Amount</th></tr></thead><tbody>' + pays + '</tbody></table></div></div>' +
+      (rets ? '<div class="card" data-help="tax.returns"><h2 style="margin-top:0">Returns</h2><div class="table-wrap"><table class="data"><thead><tr><th>Year</th><th>Return</th><th class="num">Liability</th><th class="num">Paid</th><th>Notes</th></tr></thead><tbody>' + rets + '</tbody></table></div></div>' : '') +
+      '<p class="small" data-help="tax.docLinks"><a href="documents.html?type=ct1">CT1 returns</a> · <a href="documents.html?type=vat">VAT documents</a> · <a href="documents.html?type=p35">P35s</a> · <a href="documents.html?type=p30">P30s</a></p>';
     main.querySelectorAll('tr[data-j]').forEach(function (tr) {
       tr.addEventListener('click', function () { window.ZbJournal.show(Number(tr.getAttribute('data-j'))); });
     });

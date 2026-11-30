@@ -10,10 +10,11 @@ window.ZbPages.home = function () {
     var row = data.years.filter(function (r) { return r.year === y; })[0] || data.years[data.years.length - 1];
     var shown = data.years.filter(function (r) { return r.year <= 2025; });
     var tiles = [
-      ['Sales', row.sales], ["Directors' remuneration", row.remuneration], ['Pension paid', row.pension_paid],
-      ['Profit after tax', row.profit], ['Cash at 31 Dec', row.cash],
+      ['Sales', row.sales, 'home.sales'], ["Directors' remuneration", row.remuneration, 'home.remuneration'],
+      ['Pension paid', row.pension_paid, 'home.pensionPaid'],
+      ['Profit after tax', row.profit, 'home.profit'], ['Cash at 31 Dec', row.cash, 'home.cash'],
     ].map(function (t) {
-      return '<div class="tile"><div class="label">' + t[0] + '</div><div class="value' + (t[1] < 0 ? ' neg' : '') + '">' +
+      return '<div class="tile" data-help="' + t[2] + '"><div class="label">' + t[0] + '</div><div class="value' + (t[1] < 0 ? ' neg' : '') + '">' +
         Zb.money(t[1], { whole: true }) + '</div></div>';
     }).join('');
 
@@ -32,12 +33,16 @@ window.ZbPages.home = function () {
 
     main.innerHTML =
       '<h1>' + row.year + ' at a glance</h1><div class="tiles">' + tiles + '</div>' +
-      '<div class="card"><h2 style="margin-top:0">Sales, remuneration and pension, by year</h2><div id="chart"></div>' +
+      '<div class="card"><h2 style="margin-top:0">Sales, remuneration and pension, by year</h2><div id="chart" data-help="home.chart"></div>' +
       '<p class="muted small">Sales and remuneration are from the P&amp;L as filed; pension is cash paid to the pension provider. Tap a year to open its P&amp;L.</p></div>' +
-      '<div class="card"><h2 style="margin-top:0">Year by year</h2><div class="table-wrap"><table class="data"><thead><tr><th>Year</th><th class="num">Sales</th><th class="num">Remuneration</th><th class="num">Pension paid</th><th class="num">All expenses</th><th class="num">Profit after tax</th><th class="num">Cash</th><th class="num">Net assets</th></tr></thead><tbody>' +
+      '<div class="card" data-help="home.yearTable"><h2 style="margin-top:0">Year by year</h2><div class="table-wrap"><table class="data"><thead><tr><th>Year</th>' +
+      '<th class="num" data-help="home.sales">Sales</th><th class="num" data-help="home.remuneration">Remuneration</th>' +
+      '<th class="num" data-help="home.pensionPaid">Pension paid</th><th class="num" data-help="home.expenses">All expenses</th>' +
+      '<th class="num" data-help="home.profit">Profit after tax</th><th class="num" data-help="home.cash">Cash</th>' +
+      '<th class="num" data-help="home.netAssets">Net assets</th></tr></thead><tbody>' +
       table + '</tbody></table></div></div>' +
-      '<div class="card"><h2 style="margin-top:0">Engagements</h2><div class="table-wrap"><table class="data"><tbody>' + eng + '</tbody></table></div></div>' +
-      '<p class="muted small">' + data.totals.invoices + ' invoices · ' + data.totals.bank_txns + ' bank transactions · ' +
+      '<div class="card" data-help="home.engagements"><h2 style="margin-top:0">Engagements</h2><div class="table-wrap"><table class="data"><tbody>' + eng + '</tbody></table></div></div>' +
+      '<p class="muted small" data-help="home.counts">' + data.totals.invoices + ' invoices · ' + data.totals.bank_txns + ' bank transactions · ' +
       data.totals.journals + ' journal entries · ' + data.totals.documents + ' documents catalogued</p>';
 
     window.ZbChart.bars(main.querySelector('#chart'), {

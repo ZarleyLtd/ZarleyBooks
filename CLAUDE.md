@@ -32,6 +32,7 @@ A private viewer and small double-entry ledger for the full financial history of
 - Load order: config → utils → components → pages → `main.js` (router by `body[data-page]`).
 - Shared UI comes from `cursor-sites-shared` via `sync-ui.ps1`: brief message, confirm dialog, working indicator and JP logo. Never edit the synced copies here.
 - The chart (`components/bar-chart.js`) is hand-rolled SVG using validated palette slots 1–3 (`--series-1..3`). Keep to three series or fewer.
+- Contextual help (tap **?**, then a control or figure) follows the shared pattern. Its copy lives in `assets/js/utils/help-catalog.js` and explains where each figure comes from. Give new controls and table columns a `data-help` key with catalog text, and keep company data out of the catalog. See `docs/UI_CONTEXTUAL_HELP.md`.
 - When page assets change, bump `CACHE` in `sw.js`.
 
 ## Running locally
