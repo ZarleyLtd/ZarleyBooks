@@ -17,7 +17,7 @@ window.ZbPages.ledger = function () {
     var cats = meta.categories.filter(function (c) { return c.category; }).map(function (c) {
       return '<option' + (c.category === state.category ? ' selected' : '') + '>' + Zb.esc(c.category) + '</option>';
     }).join('');
-    var kinds = ['bank', 'invoice', 'receipt', 'expense_claim', 'annual_summary', 'year_end_adj', 'manual', 'closure'].map(function (k) {
+    var kinds = ['bank', 'invoice', 'receipt', 'expense_claim', 'annual_summary', 'accrual', 'tax', 'year_end_adj', 'manual', 'closure'].map(function (k) {
       return '<option value="' + k + '"' + (k === state.kind ? ' selected' : '') + '>' + k.replace(/_/g, ' ') + '</option>';
     }).join('');
     return '<div class="filters">' +

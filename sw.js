@@ -1,7 +1,7 @@
 // Service worker: precaches the app shell and serves same-origin GETs network-first.
 // It never touches other origins, so API responses (company data) are never cached.
 // Bump CACHE whenever the shell list or page assets change.
-var CACHE = 'zarleybooks-v2';
+var CACHE = 'zarleybooks-v3';
 var SHELL = [
   'documents.html',
   'expenses.html',

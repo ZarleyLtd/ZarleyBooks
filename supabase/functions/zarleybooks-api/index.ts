@@ -298,8 +298,8 @@ async function payroll(pg: Client) {
 async function tax(pg: Client) {
   // Liability raised (credits) and settled (debits) on each tax control account, by year.
   const control = await q(pg, `select j.fiscal_year, l.account_code, a.name,
-      sum(case when j.kind <> 'year_end_adj' then l.credit else 0 end) as raised,
-      sum(case when j.kind <> 'year_end_adj' then l.debit else 0 end) as settled,
+      sum(case when j.kind not in ('year_end_adj','accrual') then l.credit else 0 end) as raised,
+      sum(case when j.kind not in ('year_end_adj','accrual') then l.debit else 0 end) as settled,
       sum(case when j.kind = 'year_end_adj' then l.credit - l.debit else 0 end) as adjusted
     from zarleybooks.journal_lines l join zarleybooks.journals j on j.id=l.journal_id
     join zarleybooks.accounts a on a.code=l.account_code

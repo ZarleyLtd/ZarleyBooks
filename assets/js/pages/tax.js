@@ -11,10 +11,12 @@ window.ZbPages.tax = function () {
       var y = Y(c.fiscal_year);
       if (c.account_code === '2110') { y.vatRaised += c.raised; y.vatPaid += c.settled; }
       if (c.account_code === '2120') { y.ctPaid += c.settled; }
-      if (c.account_code === '2100') { y.other += c.settled - c.raised; }
+      // 2100 is the PAYE/PRSI/USC liability: payments into it are PAYE (counted below); anything raised on it
+      // in the bank ledger (refunds) is shown as other.
+      if (c.account_code === '2100') { y.other -= c.raised; }
     });
     t.payments.forEach(function (p) {
-      if (p.account_code === '5010') Y(p.fiscal_year).paye += p.amount;
+      if (p.account_code === '5010' || p.account_code === '2100') Y(p.fiscal_year).paye += p.amount;
     });
     pl.forEach(function (l) { if (l.line === 'Corporation tax') Y(l.fiscal_year).ct += l.amount; });
     var ys = Object.keys(years).sort();
@@ -26,7 +28,7 @@ window.ZbPages.tax = function () {
         Zb.numCell(a.other, { dash: true }) + Zb.numCell(a.ct, { dash: true }) + Zb.numCell(a.ctPaid, { dash: true }) + '</tr>';
     }).join('');
     var pays = t.payments.map(function (p) {
-      var kind = { '5010': 'PAYE/PRSI/USC', '2110': 'VAT', '2120': 'Corporation tax', '2100': 'Revenue (unspecified)' }[p.account_code] || p.account_code;
+      var kind = { '5010': 'PAYE/PRSI/USC', '2110': 'VAT', '2120': 'Corporation tax', '2100': 'PAYE/PRSI/USC' }[p.account_code] || p.account_code;
       return '<tr class="click" data-j="' + p.journal_id + '"><td>' + Zb.date(p.date) + '</td><td>' + kind + '</td><td class="wrap small">' + Zb.esc(p.description) + '</td>' + Zb.numCell(p.amount) + '</tr>';
     }).join('');
     var rets = t.returns.map(function (x) {

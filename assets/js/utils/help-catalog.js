@@ -54,7 +54,7 @@ window.ZarleyBooksHelpCatalog = {
     },
     reconcile: {
       title: 'Reconciliation',
-      body: 'How each line of the reports gets from what the records add up to, to the figure in the filed accounts. The filed accounts are treated as the truth; the gap is posted as a year-end adjustment.'
+      body: 'How each line of the reports gets from what the records add up to, to the figure in the filed accounts. The filed accounts are treated as the truth; the gap is posted as a year-end adjustment. “Filed” figures come from each year’s accounts workings (the P&L and balance sheet spreadsheets the returns were prepared from), not from the returns themselves, which for recent years hold only an abridged balance sheet. Where a working was corrected, the line’s note says so.'
     },
     documents: {
       title: 'Documents',
@@ -257,7 +257,7 @@ window.ZarleyBooksHelpCatalog = {
     },
     'reports.reconcileNote': {
       title: 'Agreed to the filed accounts',
-      body: 'Every line is brought to the filed figure by an automatic year-end adjustment. Reconciliation shows each adjustment and why it was needed.'
+      body: 'Every line is brought to the filed figure by an automatic year-end adjustment. Filed figures are taken from each year’s accounts workings (the P&L and balance sheet spreadsheets behind the returns). Reconciliation shows each adjustment and why it was needed.'
     },
 
     // ------------------------------------------------------------ report lines (sources)
@@ -341,7 +341,7 @@ window.ZarleyBooksHelpCatalog = {
     },
     'ledger.kind': {
       title: 'Entry type (where it came from)',
-      body: 'bank: the bank transaction list (2012 on). invoice / receipt: the invoice register. expense claim: the expense claim sheets. annual summary: yearly totals before 2012. year end adj: generated to agree with the filed accounts. manual / closure: added here.'
+      body: 'bank: the bank transaction list (2012 on). invoice / receipt: the invoice register. expense claim: the expense claim sheets. annual summary: yearly totals before 2012. accrual: a cost charged in the year it belongs to when the bank payment fell in another year (the bank line then clears it). tax: tax paid on the company’s behalf by someone else, such as the director, and repaid later. year end adj: generated to agree with the filed accounts. manual / closure: added here.'
     },
     'ledger.search': {
       title: 'Search',
@@ -545,7 +545,7 @@ window.ZarleyBooksHelpCatalog = {
     },
     'payroll.net': {
       title: 'Net salary',
-      body: 'Salary paid to the director: bank payments from 2012, annual summary totals before.'
+      body: 'Salary paid to the director: bank payments from 2012, annual summary totals before. Salary paid late (for example December’s paid in January) counts in the year it was for, as your bank sheet marks it.'
     },
     'payroll.revenue': {
       title: 'Paid to Revenue',
@@ -599,11 +599,11 @@ window.ZarleyBooksHelpCatalog = {
     },
     'tax.paye': {
       title: 'PAYE/PRSI/USC paid',
-      body: 'Payroll taxes paid to Revenue from the bank (2012 on). These are also part of directors’ remuneration.'
+      body: 'Payroll taxes paid to Revenue from the bank (2012 on), in the year they were paid. Payments that settle an earlier year’s liability are included here, but they’re charged to directors’ remuneration in the year they belong to.'
     },
     'tax.other': {
       title: 'Other Revenue (net)',
-      body: 'Bank payments to Revenue posted to the general Revenue account rather than a specific tax, less any amounts raised on that account.'
+      body: 'Refunds and other amounts from Revenue credited to the payroll-tax account in the bank ledger, shown as negative.'
     },
     'tax.ctCharge': {
       title: 'CT charge',
