@@ -2,7 +2,7 @@
 // It never touches other origins, so API responses (company data) are never cached.
 // Bump CACHE whenever the shell list or page assets change.
 var CACHE_PREFIX = 'zarleybooks-';
-var CACHE = CACHE_PREFIX + 'v6';
+var CACHE = CACHE_PREFIX + 'v7';
 var SHELL = [
   'documents.html',
   'expenses.html',
@@ -57,7 +57,10 @@ var SHELL = [
 ];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL.map(function (p) { return './' + p; })); }));
+  // Straight from the server, not the browser's own stored copies.
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return c.addAll(SHELL.map(function (p) { return new Request('./' + p, { cache: 'reload' }); }));
+  }));
   self.skipWaiting();
 });
 
@@ -75,7 +78,9 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  e.respondWith(fetch(e.request).then(function (res) {
+  // no-cache: ask the server whether each file has changed. GitHub Pages lets browsers reuse files for
+  // 10 minutes, so a new release would otherwise show up late, or half old and half new.
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(function (res) {
     var copy = res.clone();
     caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
     return res;
