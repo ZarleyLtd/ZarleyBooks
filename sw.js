@@ -1,7 +1,8 @@
 // Service worker: precaches the app shell and serves same-origin GETs network-first.
 // It never touches other origins, so API responses (company data) are never cached.
 // Bump CACHE whenever the shell list or page assets change.
-var CACHE = 'zarleybooks-v5';
+var CACHE_PREFIX = 'zarleybooks-';
+var CACHE = CACHE_PREFIX + 'v6';
 var SHELL = [
   'documents.html',
   'expenses.html',
@@ -60,9 +61,13 @@ self.addEventListener('install', function (e) {
   self.skipWaiting();
 });
 
+// Other CursorSites apps share this origin (zarleyltd.github.io), so only
+// delete this app's own old caches.
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) {
+      return k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE;
+    }).map(function (k) { return caches.delete(k); }));
   }));
   self.clients.claim();
 });
